@@ -1,0 +1,81 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Backups
+backups/
+*.backup
+*.bak
+
+# Documentation files (exclude all .md except README.md)
+*.md
+!README.md
+
+# Personal files
+需求.txt
+个人信息.txt
+题目.txt
+访问入口.html
+
+# Database
+*.sql.backup
+mysql_data/
+
+# Docker
+.dockerignore
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Archives
+*.zip
+*.rar
+*.tar.gz
+*.7z
+
+# Word documents
+*.docx
+*.doc
+
+# PDF (keep assessment brief)
+# *.pdf
+
+# Scripts (keep useful ones)
+# demo.sh
+# reset-database.sh
+# test-api.sh
+# update-api-url.sh
+
+# Text files
+*.txt
+!PROJECT_COMPLETION_REPORT.txt
+!WEBSITE_COMPARISON.txt
+

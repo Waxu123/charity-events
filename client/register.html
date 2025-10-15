@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration - Charity Events Platform</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar is-primary" role="navigation" aria-label="main navigation">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item" href="index.html">
+                    <i class="fas fa-heart mr-2"></i>
+                    <strong>Charity Events Platform</strong>
+                </a>
+                <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarMenu">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+            <div id="navbarMenu" class="navbar-menu">
+                <div class="navbar-end">
+                    <a class="navbar-item" href="index.html">
+                        <i class="fas fa-home mr-2"></i>Home
+                    </a>
+                    <a class="navbar-item" href="events.html">
+                        <i class="fas fa-calendar mr-2"></i>All Events
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="hero is-primary">
+        <div class="hero-body">
+            <div class="container">
+                <h1 class="title is-2">
+                    <i class="fas fa-user-plus mr-2"></i>Event Registration
+                </h1>
+                <p class="subtitle is-5">
+                    Register for this charity event
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form Section -->
+    <section class="section">
+        <div class="container">
+            <div class="columns">
+                <!-- Event Information -->
+                <div class="column is-5">
+                    <div class="box">
+                        <h2 class="title is-4">
+                            <i class="fas fa-info-circle mr-2"></i>Event Information
+                        </h2>
+                        <div id="eventInfo">
+                            <!-- Event info will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Registration Form -->
+                <div class="column is-7">
+                    <div class="box">
+                        <h2 class="title is-4">
+                            <i class="fas fa-edit mr-2"></i>Registration Form
+                        </h2>
+                        <form id="registrationForm">
+                            <div class="field">
+                                <label class="label">Full Name *</label>
+                                <div class="control has-icons-left">
+                                    <input class="input" type="text" id="userName" name="userName" required placeholder="Enter your full name">
+                                    <span class="icon is-left">
+                                        <i class="fas fa-user"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="field">
+                                <label class="label">Email Address *</label>
+                                <div class="control has-icons-left">
+                                    <input class="input" type="email" id="userEmail" name="userEmail" required placeholder="your.email@example.com">
+                                    <span class="icon is-left">
+                                        <i class="fas fa-envelope"></i>
+                                    </span>
+                                </div>
+                                <p class="help">We'll send confirmation to this email</p>
+                            </div>
+
+                            <div class="field">
+                                <label class="label">Phone Number</label>
+                                <div class="control has-icons-left">
+                                    <input class="input" type="tel" id="phoneNumber" name="phoneNumber" placeholder="555-0123">
+                                    <span class="icon is-left">
+                                        <i class="fas fa-phone"></i>
+                                    </span>
+                                </div>
+                                <p class="help">Optional - for event updates</p>
+                            </div>
+
+                            <div class="field">
+                                <label class="label">Number of Tickets *</label>
+                                <div class="control has-icons-left">
+                                    <input class="input" type="number" id="ticketsPurchased" name="ticketsPurchased" min="1" value="1" required>
+                                    <span class="icon is-left">
+                                        <i class="fas fa-ticket-alt"></i>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="field is-grouped">
+                                <div class="control">
+                                    <button type="submit" class="button is-primary is-medium">
+                                        <i class="fas fa-check mr-2"></i>Complete Registration
+                                    </button>
+                                </div>
+                                <div class="control">
+                                    <button type="button" class="button is-light is-medium" onclick="history.back()">
+                                        <i class="fas fa-times mr-2"></i>Cancel
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="content has-text-centered">
+            <p>
+                <strong>Charity Events Platform</strong> - PROG2002 Assessment 3
+            </p>
+            <p>
+                &copy; 2025 All rights reserved. Making the world a better place, one event at a time.
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/register.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', () => {
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+            $navbarBurgers.forEach( el => {
+                el.addEventListener('click', () => {
+                    const target = el.dataset.target;
+                    const $target = document.getElementById(target);
+                    el.classList.toggle('is-active');
+                    $target.classList.toggle('is-active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+

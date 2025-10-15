@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: charity_events_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: charity_events
+      MYSQL_USER: charityuser
+      MYSQL_PASSWORD: charitypass123
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./mysql_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - charity_network
+
+  api:
+    build: ./api
+    container_name: charity_events_api
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: mysql
+      DB_USER: charityuser
+      DB_PASSWORD: charitypass123
+      DB_NAME: charity_events
+      PORT: 3000
+    depends_on:
+      - mysql
+    networks:
+      - charity_network
+    volumes:
+      - ./api:/app
+      - /app/node_modules
+
+  nginx:
+    image: nginx:alpine
+    container_name: charity_events_nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "8080:8080"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./client:/usr/share/nginx/html/client
+      - ./admin:/usr/share/nginx/html/admin
+    depends_on:
+      - api
+    networks:
+      - charity_network
+
+networks:
+  charity_network:
+    driver: bridge
+

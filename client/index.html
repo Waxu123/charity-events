@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charity Events Platform - Home</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar is-primary" role="navigation" aria-label="main navigation">
+        <div class="container">
+            <div class="navbar-brand">
+                <a class="navbar-item" href="index.html">
+                    <i class="fas fa-heart mr-2"></i>
+                    <strong>Charity Events Platform</strong>
+                </a>
+                <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarMenu">
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                    <span aria-hidden="true"></span>
+                </a>
+            </div>
+            <div id="navbarMenu" class="navbar-menu">
+                <div class="navbar-end">
+                    <a class="navbar-item is-active" href="index.html">
+                        <i class="fas fa-home mr-2"></i>Home
+                    </a>
+                    <a class="navbar-item" href="events.html">
+                        <i class="fas fa-calendar mr-2"></i>All Events
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero is-info is-medium">
+        <div class="hero-body">
+            <div class="container has-text-centered">
+                <h1 class="title is-1">
+                    <i class="fas fa-hands-helping"></i> Make a Difference Today
+                </h1>
+                <h2 class="subtitle is-3">
+                    Join our charity events and help create positive change in the community
+                </h2>
+                <a href="events.html" class="button is-primary is-large">
+                    <i class="fas fa-search mr-2"></i>Browse Events
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="section">
+        <div class="container">
+            <div class="box">
+                <h2 class="title is-4">
+                    <i class="fas fa-filter mr-2"></i>Filter Events
+                </h2>
+                <div class="columns">
+                    <div class="column">
+                        <div class="field">
+                            <label class="label">Category</label>
+                            <div class="control">
+                                <div class="select is-fullwidth">
+                                    <select id="categoryFilter">
+                                        <option value="">All Categories</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="field">
+                            <label class="label">Sort By</label>
+                            <div class="control">
+                                <div class="select is-fullwidth">
+                                    <select id="sortFilter">
+                                        <option value="event_date">Date</option>
+                                        <option value="event_name">Name</option>
+                                        <option value="ticket_price">Price</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column is-narrow">
+                        <div class="field">
+                            <label class="label">&nbsp;</label>
+                            <div class="control">
+                                <button class="button is-primary" onclick="loadFeaturedEvents()">
+                                    <i class="fas fa-sync mr-2"></i>Apply
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Events Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="title is-2 has-text-centered mb-6">
+                <i class="fas fa-star mr-2"></i>Featured Events
+            </h2>
+            <div id="eventsGrid" class="columns is-multiline">
+                <!-- Events will be loaded here dynamically -->
+            </div>
+            <div id="loadingMessage" class="has-text-centered">
+                <button class="button is-loading is-large is-ghost">Loading</button>
+            </div>
+            <div id="errorMessage" class="notification is-danger is-hidden">
+                <button class="delete"></button>
+                Failed to load events. Please try again later.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="content has-text-centered">
+            <p>
+                <strong>Charity Events Platform</strong> - PROG2002 Assessment 3
+            </p>
+            <p>
+                &copy; 2025 All rights reserved. Making the world a better place, one event at a time.
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/index.js"></script>
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', () => {
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+            $navbarBurgers.forEach( el => {
+                el.addEventListener('click', () => {
+                    const target = el.dataset.target;
+                    const $target = document.getElementById(target);
+                    el.classList.toggle('is-active');
+                    $target.classList.toggle('is-active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
